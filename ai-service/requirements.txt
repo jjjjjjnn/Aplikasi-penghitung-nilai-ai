@@ -1,0 +1,7 @@
+# Daftar library Python yang dibutuhkan. Temanmu nanti tinggal menginstal semuanya sekaligus dengan pip install -r requirements.txt.
+# install ini semua
+# fastapi
+# uvicorn
+# opencv-python
+# numpy
+# python-multipart
