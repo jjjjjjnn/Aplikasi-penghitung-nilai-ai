@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="600.0" prefWidth="800.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.penilai.PrimaryController">
+    <padding>
+        <Insets bottom="20.0" left="35.0" right="35.0" top="20.0" />
+    </padding>
+
+    <Label text="Aplikasi Penghitung Nilai AI">
+        <font>
+            <Font name="System Bold" size="22.0" />
+        </font>
+    </Label>
+    <Label text="Upload foto lembar jawaban untuk diproses oleh AI Service (FastAPI)" textFill="#555555" />
+
+    <Separator />
+
+    <!-- Input Nama Siswa -->
+    <VBox spacing="5.0" alignment="CENTER_LEFT">
+        <Label text="Nama Siswa:" />
+        <TextField fx:id="namaSiswaField" promptText="Contoh: Budi Santoso" />
+    </VBox>
+
+    <!-- Pilih File Gambar -->
+    <VBox spacing="5.0" alignment="CENTER_LEFT">
+        <Label text="File Lembar Jawaban (JPG/PNG):" />
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <Button fx:id="btnPilihFile" onAction="#handlePilihFile" text="Pilih Gambar..." />
+            <Label fx:id="namaFileLabel" text="Belum ada file dipilih" textFill="#666666" />
+        </HBox>
+    </VBox>
+
+    <!-- Kunci Jawaban (Opsional untuk nanti dicocokkan) -->
+    <VBox spacing="5.0" alignment="CENTER_LEFT">
+        <Label text="Kunci Jawaban (opsional, contoh: A,C,B,D,A):" />
+        <TextField fx:id="kunciJawabanField" promptText="A,C,B,D,A" />
+    </VBox>
+
+    <!-- Tombol Aksi -->
+    <HBox alignment="CENTER" spacing="15.0">
+        <Button fx:id="btnHitung" onAction="#handleHitungNilai" prefHeight="36.0" prefWidth="170.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Scan &amp; Hitung Nilai" />
+        <Button fx:id="btnReset" onAction="#handleReset" prefHeight="36.0" prefWidth="100.0" text="Reset" />
+    </HBox>
+
+    <Separator />
+
+    <!-- Hasil -->
+    <VBox spacing="5.0" alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
+        <Label fx:id="hasilNilaiLabel" text="Status: Menunggu scan...">
+            <font>
+                <Font name="System Bold" size="15.0" />
+            </font>
+        </Label>
+        <TextArea fx:id="hasilScanArea" editable="false" prefHeight="180.0" promptText="Hasil pembacaan AI akan muncul di sini..." wrapText="true" />
+    </VBox>
+</VBox>
